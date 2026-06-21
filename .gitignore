@@ -1,0 +1,48 @@
+# ==========================================
+# 1. Credentials & Secrets (CRITICAL)
+# ==========================================
+.env
+*.env
+secrets/
+
+# ==========================================
+# 2. Database & Persistent Local Volumes
+# ==========================================
+# Prevents syncing heavy Postgres/Redis binary files to Git
+postgres_data/
+redis_data/
+data/
+*.db
+*.sqlite
+
+# ==========================================
+# 3. Python Runtime & Dependencies
+# ==========================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments (if you ever test locally outside Docker)
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+
+# ==========================================
+# 4. OS & IDE Metadata
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# 5. Application Logs
+# ==========================================
+*.log
+logs/
