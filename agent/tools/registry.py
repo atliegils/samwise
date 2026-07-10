@@ -58,13 +58,13 @@ tools_schema = [
         "type": "function",
         "function": {
             "name": "create_obsidian_note",
-            "description": "Creates or overwrites a markdown note in the Obsidian vault. Use folder='Agent_Sandbox' for automated logging, or leave folder blank/specify another folder for critical user notes.",
+            "description": "Creates or overwrites a markdown note in the Obsidian vault. Use folder='Sam' for automated logging, or leave folder blank/specify another folder for critical user notes.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "filename": {"type": "string", "description": "The name of the note file (e.g., 'daily_log')."},
                     "content": {"type": "string", "description": "The full markdown content to write inside the note."},
-                    "folder": {"type": "string", "description": "The directory inside the vault. Defaults to 'Agent_Sandbox'."}
+                    "folder": {"type": "string", "description": "The directory inside the vault. Defaults to 'Sam'."}
                 },
                 "required": ["filename", "content"]
             }

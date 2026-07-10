@@ -1,18 +1,15 @@
 services:
   # 1. Sam: Your AI Agent (Built on an official, lean Python machine)
   sam:
-    image: python:3.12-slim
+    build: .
     container_name: sam
     working_dir: /workspace/agent
     volumes:
       - ./agent:/workspace/agent
       - ./vault:/workspace/vault
       - ./secrets:/workspace/secrets:ro
-    environment:
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - WHATSAPP_API_URL=${WHATSAPP_API_URL}
-      - WHATSAPP_API_KEY=${WHATSAPP_API_KEY}
-      - USER_PHONE_NUMBER=${USER_PHONE_NUMBER}
+    env_file:
+      - .env
     command: sh -c "pip install --no-cache-dir -r requirements.txt && python main.py"
     tty: true          # Keeps the container alive and interactive
     stdin_open: true   # Allows you to attach to the terminal later

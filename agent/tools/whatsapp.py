@@ -36,6 +36,13 @@ def send_whatsapp_message(message: str) -> str:
     try:
         response = requests.post(url, json=payload, headers=headers, timeout=10)
         if response.status_code in [200, 201]:
+            try:
+                resp_json = response.json()
+                msg_id = resp_json.get("key", {}).get("id")
+                if msg_id:
+                    return msg_id
+            except Exception:
+                pass
             return "Success: Message transmitted to user via WhatsApp."
         else:
             return f"Failed to send message. Gateway returned status {response.status_code}: {response.text}"
