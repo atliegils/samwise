@@ -1,6 +1,20 @@
 """
 GCS Telemetry and Air Quality Retrieval Tool.
 Abstracts the date-based (YYYY-mm-dd/hhmmss.json) folder structure.
+
+Telemetry JSON Schema (per ping, sourced from OwnTracks):
+  {
+    "lat": 44.2942296,      # WGS-84 latitude
+    "lon": 28.6244837,      # WGS-84 longitude
+    "batt": 32,             # Device battery percentage (0-100)
+    "tst": 1782678457,      # Unix timestamp in seconds
+    "heart_rate": "N/A"     # Optional health metric (string or number)
+  }
+
+Storage layout:
+  telemetry/live_location.json           — latest real-time snapshot
+  telemetry/history/YYYY-MM-DD/HHMMSS.json  — ~100+ pings per day,
+                                              capturing significant location changes only
 """
 
 import os

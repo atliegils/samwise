@@ -11,7 +11,9 @@ from tools.vault_api import create_obsidian_note
 from tools.gmail_api import get_latest_emails
 from tools.drive_api import list_recent_files
 from tools.gcs_api import read_live_location, read_daily_logs
-from tools.whatsapp import send_whatsapp_message  # <-- NEW IMPORT
+from tools.location_utils import reverse_geocode
+from tools.summarize_location_day import summarize_location_day
+from tools.whatsapp import send_whatsapp_message
 
 # LLM function calling schemas
 tools_schema = [
@@ -103,6 +105,36 @@ tools_schema = [
             }
         }
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "reverse_geocode",
+            "description": "Converts GPS coordinates (latitude, longitude) into a human-readable address including street name, city, and country using OpenStreetMap. Use this when you have raw coordinates and need to tell the user where a location is.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "lat": {"type": "number", "description": "WGS-84 latitude."},
+                    "lon": {"type": "number", "description": "WGS-84 longitude."}
+                },
+                "required": ["lat", "lon"]
+            }
+        }
+    },
+
+    {
+        "type": "function",
+        "function": {
+            "name": "summarize_location_day",
+            "description": "Generates a concise location timeline for a full day by clustering ~100+ telemetry pings into named locations with time ranges. Use this instead of read_daily_logs('telemetry', ...) when the user asks about where they were on a particular day. Returns something like: '08:00-17:30 Home (Str. Example, Constanța)' etc.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "date_str": {"type": "string", "description": "The date to summarize in YYYY-MM-DD format."}
+                },
+                "required": ["date_str"]
+            }
+        }
+    },
     { 
         "type": "function",
         "function": {
@@ -127,5 +159,7 @@ AVAILABLE_TOOLS = {
     "create_obsidian_note": create_obsidian_note,
     "read_live_location": read_live_location,
     "read_daily_logs": read_daily_logs,
-    "send_whatsapp_message": send_whatsapp_message  
+    "reverse_geocode": reverse_geocode,
+    "summarize_location_day": summarize_location_day,
+    "send_whatsapp_message": send_whatsapp_message,
 }
