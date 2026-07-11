@@ -77,3 +77,6 @@ urllib3==2.7.0
 uvicorn==0.49.0
 yarl==1.24.2
 zipp==4.1.0
+apscheduler>=3.10.4
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
